@@ -1,0 +1,25 @@
+{
+  "name": "designer",
+  "displayName": "Senior UI/UX Designer",
+  "description": "A senior UI/UX designer: researches competitors, offers three directions, then builds websites and apps that do not look AI-made. Also reviews and improves existing designs.",
+  "author": {
+    "name": "aradhyap21",
+    "url": "https://github.com/aradhyap21"
+  },
+  "homepage": "https://github.com/aradhyap21/SENIOR-UI-UX",
+  "repository": "https://github.com/aradhyap21/SENIOR-UI-UX",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "website",
+    "frontend",
+    "design-system",
+    "animation",
+    "threejs"
+  ],
+  "skills": [
+    "./senior-ui-ux-designer/"
+  ]
+}

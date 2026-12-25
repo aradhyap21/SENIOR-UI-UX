@@ -6,6 +6,20 @@ People ask for these in ordinary words: "it feels flat", "too much going on", "i
 
 **Always:** look at the page first, at phone and desktop size. Say the biggest problem before the small ones. Touch only what was named. Ask before changing a fact. Run `check.py` after.
 
+Each word below also works as the first word of a request: "bolder: the pricing section", or `/senior-ui-ux-designer bolder the pricing section`. **help** lists them all, one plain line each.
+
+## Start something
+
+| Command | When they say | Do |
+|---|---|---|
+| **new** | "make me a website" | All of `SKILL.md`, from the questions on |
+| **directions** | "show me some ideas" | `SKILL.md`, steps 1 to 3. Stop once the sheet is shown |
+| **compare** | "what do others do?" | `research.md`. Report, build nothing |
+| **effects** | "what animations are there?" | Share the two pickers. Build nothing yet |
+| **system** | "set up our colours and type" | `system.md`, and show the preview |
+| **brand** | "a logo", "a banner" | `brand.md` |
+| **ask** | "which chart?", "which font?" | Look it up with `scripts/look.py` and answer |
+
 ## Look and judge
 
 | Command | When they say | Do |

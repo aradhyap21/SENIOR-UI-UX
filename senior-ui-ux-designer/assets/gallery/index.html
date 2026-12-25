@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose your effects</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="../interactions.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root { --ink: #14161a; --paper: #fff; --accent: #d8391f; --line: #cfd3d6; --soft: #eef0f1; --radius: 0; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 "Public Sans", system-ui, sans-serif; padding-bottom: 96px; }
+h1, h2, .big { font-family: "Darker Grotesque", "Public Sans", sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: .82; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(56px, 11.4vw, 176px); }
+h2 { font-size: clamp(44px, 6vw, 92px); }
+.wrap { padding-inline: clamp(20px, 4vw, 64px); }
+header { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(24px, 3vw, 44px); }
+header p { max-width: 46ch; margin: clamp(28px, 4vw, 60px) 0 0; font-size: 19px; }
+section { padding-top: clamp(56px, 8vw, 120px); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 460px); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.stage { position: sticky; top: 24px; height: min(78vh, 760px); background: var(--soft); overflow: hidden; }
+.stage > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pair > div:last-child > h2 { margin-bottom: 20px; }
+.row { display: grid; grid-template-columns: 48px 1fr; align-items: start; }
+.row > label { display: grid; align-items: center; justify-items: start; width: 48px; min-height: 64px; cursor: pointer; }
+.row > label input { appearance: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--ink); background: #fff; display: grid; place-items: center; cursor: pointer; }
+.row > label input:checked { background: var(--accent); border-color: var(--accent); }
+.row > label input:checked::after { content: ""; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; }
+.row > button { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 10px 0 12px; min-height: 64px; cursor: pointer; }
+.row b { display: block; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.row span { color: #51575e; font-size: 15px; }
+.row > button[aria-pressed=true] b { color: var(--accent); }
+.demo { display: grid; grid-template-columns: minmax(170px, 260px) minmax(0, 1fr); gap: 16px 40px; align-items: center; min-height: 104px; }
+.demo p { margin: 0; font-weight: 600; font-size: 20px; }
+.demos { margin-top: 32px; display: grid; gap: 8px; }
+.pick { min-height: 48px; display: flex; gap: 14px; align-items: center; cursor: pointer; }
+.pick input { width: 20px; height: 20px; accent-color: var(--accent); }
+.box { width: 190px; height: 76px; display: grid; place-items: center; background: var(--soft); }
+.link { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-size: 22px; font-weight: 600; }
+.pickbar { position: fixed; inset: auto 0 0; z-index: 60; background: #14161a; color: #fff; display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 14px clamp(20px, 4vw, 64px) calc(14px + env(safe-area-inset-bottom)); --ink: #fff; --paper: #14161a; }
+.pickbar p { margin: 0; overflow-wrap: anywhere; font-size: 16px; }
+.pickbar .btn { flex: none; background: #fff; color: #14161a; }
+.st { position: absolute; inset: 0; }
+.st .big { font-size: clamp(64px, 9vw, 150px); }
+footer { padding-top: 96px; font-size: 15px; color: #51575e; }
+@media (max-width: 860px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stage { top: 0; height: 40vh; margin: 0 calc(-1 * clamp(20px, 4vw, 64px)); z-index: 5; }
+  .pair > div:last-child { padding-top: 24px; }
+  .demo { grid-template-columns: 1fr; padding: 16px 0; }
+  .pickbar p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Choose your effects</h1>
+  <p>Press a name to watch it play. Tick what you want, then copy your list into the chat. One or two effects is plenty for most sites, and none is a good answer too.</p>
+</header>
+
+<section class="wrap pair" id="fx" style="padding-top:16px">
+  <div class="stage" id="stage"><img id="subject" src="allium-oreophilum.jpg" alt="Black and white photograph of an ornamental onion in bud" style="object-position:50% 30%"></div>
+  <div><h2>After Effects</h2><div id="fx-list"></div></div>
+</section>
+
+<section class="wrap pair" id="styles">
+  <div class="stage" id="style-stage"></div>
+  <div><h2>Styles</h2><div id="style-list"></div></div>
+</section>
+
+<section class="wrap" id="micro">
+  <h2>Micro-interactions</h2>
+  <p style="max-width:52ch">Hover, press or tab through these. The skill places them only where they help, so tick any you want to be sure of.</p>
+  <div class="demos" id="demos"></div>
+</section>
+
+<footer class="wrap">
+  <p>Photographs: <em>Allium ostrowskianum</em> and <em>Acanthus mollis</em> by Karl Blossfeldt, 1928, and boats at Nagasaki by Felice Beato. Public domain, from the stdlib image sets.</p>
+</footer>
+
+<div class="pickbar"><p id="picks" aria-live="polite">Nothing ticked yet</p><button class="btn squeeze" id="copy" type="button">Copy my list</button></div>
+
+<script src="../effects.js"></script>
+<script src="../interactions.js"></script>
+<script src="../styles.js"></script>
+<script>
+var $ = function (s) { return document.querySelector(s); };
+var FX = [
+  ['CC Ball Action', 'ball-action', 'The picture assembles from hundreds of balls.'],
+  ['Pixel Sorter', 'pixel-sorter', 'The subject runs down the frame in streaks, then settles.'],
+  ['S_HotSpots', 'hotspots', 'Only the brightest areas show, then the rest arrives.'],
+  ['Mosaic', 'mosaic', 'Big blocks sharpen into the picture.'],
+  ['Stretch Wipe', 'stretch-wipe', 'The edge of the picture is pulled across the frame.'],
+  ['S_Shake', 'shake', 'A short camera shake that dies away.'],
+  ['Dust Overlay', 'dust', 'Film dust and hairs over a picture, all the time.'],
+  ['Minimax', 'minimax', 'Dark shapes swell and shrink into detail.'],
+  ['One Framer', 'one-framer', 'Six treated frames in half a second, on a cut.'],
+  ['Trapcode Particular', 'particular', 'A particle stream curls in and forms the subject.'],
+  ['None', 'none', 'The picture simply appears.']
+];
+var picks = [], live = null;
+function row(host, name, text, onPlay) {
+  var d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = '<label><input type="checkbox" aria-label="Choose ' + name + '"></label><button type="button" aria-pressed="false"><b>' + name + '</b><span>' + text + '</span></button>';
+  var b = d.querySelector('button');
+  d.querySelector('input').addEventListener('change', function (e) { pick(name, e.target.checked); });
+  b.addEventListener('click', function () {
+    host.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); onPlay();
+  });
+  host.appendChild(d); return b;
+}
+function pick(name, on) {
+  picks = picks.filter(function (p) { return p !== name; }); if (on) picks.push(name);
+  $('#picks').textContent = picks.length ? picks.join(', ') : 'Nothing ticked yet';
+}
+var subject = $('#subject');
+function playFx(name) {
+  if (live) live.stop();
+  live = Effects.apply(subject, name, { on: 'manual', blend: name === 'dust' ? 'difference' : undefined, ground: name === 'hotspots' ? '#0b0b0b' : '#ece2d2', opacity: .8 });
+  if (live) live.play();
+}
+FX.forEach(function (f) { row($('#fx-list'), f[0], f[2], function () { playFx(f[1]); }); });
+
+var stage = $('#style-stage');
+var STYLES = [
+  ['Tissue paper', 'Thin crumpled sheets that deepen where they overlap.', function (s) {
+    s.innerHTML = '<div class="st" id="t"></div><div class="st" style="display:grid;place-items:end start;padding:6%"><div class="big">Wrapped<br>by hand</div></div>';
+    Styles.tissue('#t', { sheets: [{ color: '#f6a5b4', box: [-6, -8, 74, 78], turn: -5 }, { color: '#ffd23f', box: [34, 14, 74, 60], turn: 7 }, { color: '#8fd0e8', box: [6, 48, 66, 60], turn: 3 }] }); }],
+  ['Frosted glass', 'One clear panel that keeps text readable over a photo.', function (s) {
+    s.innerHTML = '<img src="' + BOATS + '" alt="" style="width:100%;height:100%;object-fit:cover"><div class="frost" style="position:absolute;left:6%;bottom:7%;padding:24px 28px;width:min(340px,80%)"><b style="font-size:22px">Harbour tour</b><br>Leaves tomorrow at 9 am</div>'; }],
+  ['Motion blur', 'Things that arrive fast smear along their path.', function (s) {
+    s.innerHTML = '<div class="st" style="display:grid;align-content:center;padding:6%;background:#ffd400"><div class="big" id="wh">Same day<br>delivery</div></div>'; Styles.whip('#wh', { from: -700, duration: 900, blur: 60 }); }],
+  ['Negative space', 'The empty part of the picture makes the shape.', function (s) {
+    s.innerHTML = '<div class="cutout" style="height:100%"><img src="' + subject.src + '" alt=""><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="nm"><rect x="-400" y="-400" width="1200" height="1200" fill="#fff"/><path d="M118 92H262V236C262 288 236 312 190 312S118 288 118 236ZM262 128C330 116 336 236 262 232V204C296 206 292 150 262 158Z" fill="#000"/></mask><rect x="-400" y="-400" width="1200" height="1200" fill="#1d3b2f" mask="url(#nm)"/></svg></div>'; }],
+  ['Spring blooms', 'Flowers open petal by petal round the content.', function (s) {
+    s.innerHTML = '<div class="st" style="background:#cfe4f7"><svg id="bl" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%" aria-hidden="true"></svg></div>';
+    Styles.bloom('#bl', { seed: 6, flowers: [{ x: 170, y: 300, size: 250, petals: 11, color: '#e8472b', inner: '#f27a4d', width: .42 }, { x: 400, y: 200, size: 300, petals: 9, color: '#f7c4d4', inner: '#ee8fab', width: .6 }, { x: 330, y: 440, size: 190, petals: 14, color: '#fff', inner: '#f3f3ea', width: .26 }, { x: 520, y: 430, size: 170, petals: 10, color: '#f3b61f', inner: '#f8d25c', width: .4, heart: '#7a3b12' }] }); }],
+  ['Elemental folk', 'Mirrored folk plants and birds in flat colour.', function (s) {
+    s.innerHTML = '<div class="st" style="background:#f7d9dc;display:grid;align-content:center"><svg id="fo" aria-hidden="true"></svg><svg id="fo2" aria-hidden="true" style="transform:scaleY(-1)"></svg></div>'; Styles.folk('#fo', { repeat: 3 }); Styles.folk('#fo2', { repeat: 3 }); }],
+  ['Scrapbook', 'Taped prints, torn edges and things placed by hand.', function (s) {
+    s.innerHTML = '<div class="st" style="background:#b9cfb0"></div><div class="torn st" style="top:58%"><div id="tr" style="background:#fff;height:100%"></div></div><div class="scrap tape" style="position:absolute;width:42%;left:9%;top:12%"><img src="' + subject.src + '" alt=""></div><div class="scrap tape" style="--turn:4deg;--tape-turn:5deg;position:absolute;width:44%;right:7%;top:26%"><img src="' + BOATS + '" alt=""></div>'; Styles.tear('#tr', { sides: 'top', depth: 18 }); }],
+  ['Acidwave', 'Liquid bands with hard edges and loud colour.', function (s) {
+    s.innerHTML = '<canvas class="acid" id="ac" aria-hidden="true"></canvas><div class="st" style="display:grid;place-items:end start;padding:5%"><div class="big" style="color:#0a0a0a;background:#c6ff00;padding:.02em .12em .14em">Late show</div></div>'; Styles.acid('#ac', {}); }],
+  ['Hand drawn', 'Wobbly edges and pencil marks.', function (s) {
+    Styles.rough(); s.innerHTML = '<div class="st" style="background:#fff;display:grid;place-items:center"><div class="sketch-box rough" style="padding:40px 48px;border-width:4px"><div class="big">Made at<br>our table</div></div></div>'; }]
+];
+var BOATS = '';
+STYLES.forEach(function (y) { y.btn = row($('#style-list'), y[0], y[1], function () { y[2](stage); }); });
+
+var D = [
+  ['Arrow relay', '<a class="btn relay squeeze" href="#micro">Book a table <span class="relay-box"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>'],
+  ['Letter roll', '<a class="link" data-roll href="#micro" style="text-decoration:none">See the menu</a>'],
+  ['Square fill', '<button class="btn fill" type="button">Request a quote</button>'],
+  ['Tracing line', '<div class="box trace" tabindex="0">Hover here</div>'],
+  ['Lift and tilt', '<div class="box tilt" style="height:110px;background:var(--ink);color:#fff">Hover here</div>'],
+  ['Brackets', '<a class="link brackets" href="#micro" style="margin-left:18px">Opening hours</a>'],
+  ['Send to sent', '<button class="btn send squeeze" type="button" id="snd"><span class="send-label">Send</span></button>'],
+  ['Selection hop', '<fieldset class="hop" aria-label="Size"><label><input type="radio" name="s" checked>250 g</label><label><input type="radio" name="s">500 g</label><label><input type="radio" name="s">1 kg</label></fieldset>'],
+  ['Plus to cross', '<details style="max-width:420px"><summary style="display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600">Do you deliver on Sunday?<span class="plus"></span></summary>Yes, until 2 pm.</details>'],
+  ['Pen underline', '<a class="link" href="#micro" style="text-decoration:none"><span class="pen">Read the story</span></a>'],
+  ['Cursor ring', '<span>Follows your mouse on this page</span>'],
+  ['Button squeeze', '<button class="btn squeeze" type="button">Press and hold</button>'],
+  ['Loading shimmer', '<div style="display:grid;gap:8px;width:260px"><div class="shimmer" style="height:18px"></div><div class="shimmer" style="height:18px;width:70%"></div></div>'],
+  ['Basket fly', '<div style="display:flex;gap:24px;align-items:center"><img id="fly" alt="Bear\'s breeches print" style="width:64px;height:80px;object-fit:cover"><button class="btn squeeze" type="button" id="add">Add to basket</button><span id="basket" style="font-weight:600">Basket <span class="basket-count">0</span></span></div>'],
+  ['Sticky book bar', '<span>A booking bar slides up once the main button is off screen</span>'],
+  ['Instant form tick', '<div class="field" style="max-width:320px"><label for="em">Email</label><div class="field-box"><input id="em" type="email" required autocomplete="email" data-error="Add the part after the @, like name@shop.com"></div><div class="field-error"></div></div>'],
+  ['Sliding tabs', '<div class="tabs" role="tablist" style="max-width:360px"><button role="tab" aria-selected="true">Breakfast</button><button role="tab">Lunch</button><button role="tab">Dinner</button></div>'],
+  ['Count up numbers', '<span class="big" style="font-size:72px" data-count="1928">1928</span>'],
+  ['Scroll reveal', '<img data-reveal alt="Bear\'s breeches print" style="width:120px;height:120px;object-fit:cover">']
+];
+$('#demos').innerHTML = D.map(function (d, i) { return '<div class="demo"><label class="pick"><input type="checkbox" data-name="' + d[0] + '"><p>' + d[0] + '</p></label><div>' + d[1] + '</div></div>'; }).join('');
+</script>
+<img id="boats" src="nagasaki-boats.jpg" alt="" hidden><img id="acan" src="acanthus-mollis.jpg" alt="" hidden>
+<script>
+BOATS = document.getElementById('boats').src;
+document.querySelectorAll('#demos img').forEach(function (i) { i.src = document.getElementById('acan').src; });
+document.querySelectorAll('.pick input').forEach(function (i) { i.addEventListener('change', function () { pick(i.dataset.name, i.checked); }); });
+document.body.setAttribute('data-ring', '');
+$('#snd').addEventListener('click', function () { var b = this; if (b.dataset.state === 'sending') return; Interact.send(b, new Promise(function (ok) { setTimeout(ok, 1100); })).then(function () { setTimeout(function () { b.dataset.state = 'idle'; b.removeAttribute('aria-disabled'); b.querySelector('.send-label').textContent = 'Send'; }, 1800); }); });
+$('#add').addEventListener('click', function () { Interact.basketFly($('#fly'), $('#basket')); });
+$('#copy').addEventListener('click', function () {
+  var t = picks.length ? 'My effects: ' + picks.join(', ') : 'My effects: None', b = this;
+  var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy my list'; }, 1600); };
+  var old = function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
+});
+STYLES[0].btn.click();
+var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); $('#fx-list button').click(); } }); io.observe(subject);
+</script>
+</body>
+</html>

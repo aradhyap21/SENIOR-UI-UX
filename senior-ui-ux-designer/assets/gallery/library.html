@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio library</title>
+<meta name="claude:search" content="Searchable library of 207 website looks, each playing live: text effects, animations, components, 3D scenes, small interactions and moving backgrounds. Tick the ones you like and copy the list for your designer.">
+<meta name="description" content="Pick text effects, animations, components, 3D scenes, micro-interactions and backgrounds for a site.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="../studio/studio.css">
+<style>
+:root { --paper: #fff; --ink: #15181c; --accent: #1746d1; --line: #c9ced4; --soft: #eceef1; --radius: 0; }
+* { box-sizing: border-box; } html { scroll-padding-top: 190px; } body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.45 "Public Sans", sans-serif; padding-bottom: 120px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } [hidden] { display: none !important; }
+header { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); padding: 16px 28px 12px; }
+.t { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; } h1 { margin: 0; font: 800 44px/.9 "Darker Grotesque", sans-serif; letter-spacing: -.02em; }
+.t input { flex: 0 1 380px; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--ink); background: #fff; font: inherit; color: inherit; }
+.k { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; } .k button { flex: none; min-height: 44px; padding: 0 14px; border: 0; background: var(--soft); font: inherit; color: inherit; cursor: pointer; } .k button[aria-pressed=true] { background: var(--ink); color: #fff; }
+main { padding: 0 28px; } h2 { font: 800 34px/1 "Darker Grotesque", sans-serif; margin: 44px 0 14px; } .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr)); gap: 34px 22px; }
+article { min-width: 0; } .st { position: relative; height: 280px; overflow: hidden; background: #f4f5f6; display: grid; place-items: center; isolation: isolate; } .st.dark { background: #101418; color: #fff; }
+article > label { display: grid; grid-template-columns: 26px 1fr; gap: 2px 12px; padding: 12px 0 0; cursor: pointer; min-height: 44px; } article > label > input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--accent); } article b { font-weight: 600; } article > label > span { grid-column: 2; } article > label > small { grid-column: 2; font-size: 15px; color: #525960; }
+.T { margin: 0; font-family: "Darker Grotesque", sans-serif; font-weight: 800; line-height: 1; letter-spacing: -.02em; max-width: 94%; } .P { position: absolute; inset: 0; overflow: hidden; } .P.T { display: grid; place-items: center; max-width: none; } .P > img:not(.m-orbit) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.L { display: grid; place-items: center; width: 100%; height: 100%; } .C { width: 176px; height: 236px; padding: 14px; color: #fff; display: flex; flex-direction: column; border-radius: 10px; } .C img { width: 100%; flex: 1; min-height: 0; object-fit: cover; margin-bottom: 10px; } .C b, .C span { position: relative; } .C span { font-size: 15px; }
+.E { padding: 36px 44px; background: #15181c; font-weight: 600; font-size: 22px; border-radius: 12px; } .K img { width: 160px; height: 190px; object-fit: cover; display: block; border: 8px solid #fff; }
+.W { width: 100%; height: 100%; position: relative; } .W.k-stack > * { height: 78%; width: auto; } .W.k-bounce > * { height: 54%; width: auto; } .W.k-chroma { align-content: center; } .k-gicons { padding: 0 30px; justify-content: center; } .W.k-masonry { align-self: start; margin: 10px; width: calc(100% - 20px); } .W.k-chroma { padding: 12px; grid-template-columns: repeat(4, 1fr); gap: 8px; } .W.k-chroma figure { margin: 0; }
+.B4 { padding: 16px; background: #0f1116; color: #fff; grid-auto-rows: 1fr; } .B4 > div { background: #1c1f27; padding: 12px; border-radius: 10px; } .CS { width: 70%; height: 64%; margin-top: 40px; } .CS > div { height: 128px; padding: 14px; font-weight: 600; font-size: 20px; }
+.M { width: 78%; } .M.AL { height: 250px; overflow: auto; } .AL li { background: #fff; padding: 14px 16px; } .B { min-height: 52px; padding: 0 26px; border: 0; font: 600 17px "Public Sans", sans-serif; cursor: pointer; background: var(--ink); color: #fff; } .G { position: absolute; left: 14%; top: 28%; width: 72%; height: 44%; display: grid; place-items: center; font-weight: 600; font-size: 24px; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+.S { width: 80%; align-self: start; padding: 12px 0; } .S > div { height: 190px; padding: 18px; font-weight: 600; font-size: 24px; } .N { font: 800 84px/1 "Darker Grotesque", sans-serif; } :where(.U) { width: 78%; } .st > .u-folder-float { margin-top: 110px; width: auto; } .st > :is(.u-glide-select, .u-mention-deck) { align-self: start; margin-top: 22px; } .C2 { width: 190px; height: 220px; } .C2 > div { display: grid; place-items: center; font-weight: 600; font-size: 24px; } .TT { display: flex; gap: 8px; } .TT button { min-height: 46px; padding: 0 16px; border: 0; background: var(--ink); color: #fff; font: inherit; }
+.st:has(.sc) { overflow: auto; } .U.u-sling-button, .U.u-pin-cluster { height: 240px; } .st > .u-activity-ribbon { width: 84%; }
+@media (max-height: 480px) { header { position: static; } }
+#bar { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; padding: 12px 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; } #bar p { margin: 0; flex: 1 1 340px; } #bar button { min-height: 46px; padding: 0 20px; border: 0; background: #fff; color: var(--ink); font: 600 17px "Public Sans", sans-serif; cursor: pointer; } #bar button + button { background: none; color: #fff; text-decoration: underline; padding: 0 6px; }
+.none { padding: 40px 0; font-size: 20px; }
+@media (max-width: 640px) { header, main, #bar { padding-left: 16px; padding-right: 16px; } header { padding-top: 10px; } h1 { font-size: 34px; } .t input { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><h1>Studio library</h1><input id="q" type="search" placeholder="Search by name, look or trade" aria-label="Search the library"></div>
+  <nav class="k" id="k" aria-label="Kinds"></nav>
+</header>
+<main id="m"></main>
+<div id="bar"><p id="say" aria-live="polite"></p><button type="button" id="copy">Copy my picks</button><button type="button" id="clear">Clear</button></div>
+<!-- pictures for the demos; a template, so scripts/inline.py can pack them -->
+<template id="pics"><img src="pics/1.jpg" alt=""><img src="pics/2.jpg" alt=""><img src="pics/3.jpg" alt=""><img src="pics/4.jpg" alt=""><img src="pics/5.jpg" alt=""><img src="pics/6.jpg" alt=""><img src="pics/7.jpg" alt=""><img src="pics/8.jpg" alt=""><img src="pics/9.jpg" alt=""></template>
+<script src="../studio/core.js"></script>
+<script src="../studio/backgrounds.js"></script>
+<script src="../studio/text.js"></script>
+<script src="../studio/motion.js"></script>
+<script src="../studio/components.js"></script>
+<script src="../studio/micro.js"></script>
+<script src="../studio/scene3d.js"></script>
+<script src="../studio/catalog.js"></script>
+<script>
+(function () {
+  var names = { text: 'Text', animation: 'Animations', component: 'Components', '3d': '3D scenes', micro: 'Micro-interactions', background: 'Backgrounds' }, m = document.getElementById('m'), k = document.getElementById('k'), q = document.getElementById('q'), kind = (location.hash || '#all').slice(1), cells = [], picks = {};
+  var nice = function (s) { return s === '3d' ? '3D' : (s.charAt(0).toUpperCase() + s.slice(1)).replace(/-/g, ' ').replace(/\b(3d|crt|ascii)\b/gi, function (x) { return x.toUpperCase(); }); };
+  var shots = [].map.call(document.getElementById('pics').content.querySelectorAll('img'), function (i) { return i.getAttribute('src'); }), put = function (t) { return t.replace(/pics\/(\d)\.jpg/g, function (m, n) { return shots[n - 1]; }); };
+  function start(c) { if (c.on) return; c.on = true; c.stage.innerHTML = put(c.item[3]); var t = c.stage.querySelector('[data-t]'); try { Studio.apply(t, c.item[0], Object.assign({ quality: .7 }, JSON.parse(put(JSON.stringify(c.item[4] || {}))))); } catch (e) { console.error(c.item[0] + ': ' + e.message); } c.t = t; }
+  function stop(c) { if (!c.on) return; c.on = false; if (c.t && c.t.__studio) c.t.__studio.stop(); c.stage.innerHTML = ''; }
+  var io = new IntersectionObserver(function (e) { e.forEach(function (x) { x.target.__c.want = x.isIntersecting; }); clearTimeout(io.t); io.t = setTimeout(function () { cells.forEach(function (c) { if (!c.want) stop(c); }); cells.forEach(function (c) { if (c.want) start(c); }); }, 60); });
+  Object.keys(CATALOG).forEach(function (g) {
+    var s = document.createElement('section'); s.innerHTML = '<h2>' + names[g] + '</h2><div class="g"></div>'; s.g = g;
+    CATALOG[g].forEach(function (it) { var a = document.createElement('article'), f = it[5] || '', c = { g: g, item: it, el: a, sec: s, text: (it[0].replace(/-/g, ' ') + ' ' + it[1] + ' ' + it[2] + ' ' + names[g]).toLowerCase() };
+      a.innerHTML = '<div class="st' + (/dark/.test(f) ? ' dark' : '') + '"></div><label><input type="checkbox" id="p-' + it[0] + '"><b>' + nice(it[0]) + '</b><span>' + it[1] + '</span><small>Suits: ' + (/^[A-Z]{2}/.test(it[2]) ? it[2].charAt(0) : it[2].charAt(0).toLowerCase()) + it[2].slice(1) + (/ask/.test(f) ? '. Off unless you tick it' : '') + (/scroll/.test(f) ? '. Scroll to see it' : /touch|hover/.test(f) ? '. Move the pointer over it' : '') + '</small></label>';
+      c.stage = a.firstChild; c.stage.__c = c; a.querySelector('input').onchange = function () { if (this.checked) picks[it[0]] = g; else delete picks[it[0]]; say(); }; s.lastChild.appendChild(a); cells.push(c); io.observe(c.stage); });
+    m.appendChild(s);
+  });
+  var none = document.createElement('p'); none.className = 'none'; none.textContent = 'Nothing matches. Try a trade such as food, or a look such as glass.'; m.appendChild(none);
+  [['all', 'Everything']].concat(Object.keys(names).map(function (g) { return [g, names[g]]; })).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1] + ' ' + (x[0] === 'all' ? cells.length : CATALOG[x[0]].length); b.dataset.g = x[0]; b.onclick = function () { kind = x[0]; try { history.replaceState(null, '', '#' + kind); } catch (e) {} show(); scrollTo(0, 0); }; k.appendChild(b); });
+  function show() { var w = q.value.toLowerCase().trim().split(/[\s-]+/).filter(Boolean), n = 0; cells.forEach(function (c) { var ok = (kind === 'all' || c.g === kind) && w.every(function (x) { return c.text.indexOf(x) > -1; }); c.el.hidden = !ok; if (ok) n++; }); [].forEach.call(m.querySelectorAll('section'), function (s) { s.hidden = !s.querySelector('article:not([hidden])'); }); none.hidden = !!n; [].forEach.call(k.children, function (b) { b.setAttribute('aria-pressed', b.dataset.g === kind); }); }
+  function count(g) { return Object.keys(picks).filter(function (p) { return picks[p] === g; }).length; }
+  function text() { return 'Use these from the studio library: ' + Object.keys(names).filter(count).map(function (g) { return names[g].toLowerCase() + ': ' + Object.keys(picks).filter(function (p) { return picks[p] === g; }).join(', '); }).join('; '); }
+  function say(s) { var n = Object.keys(picks).length, tip = count('background') > 1 ? ' One background a page is plenty.' : count('text') > 2 ? ' One text effect a screen reads best.' : count('3d') > 1 ? ' One 3D scene a page keeps phones fast.' : count('micro') > 5 ? ' Three to five micro-interactions a page is enough.' : ''; document.getElementById('say').textContent = s || (n ? n + ' picked: ' + Object.keys(picks).map(nice).join(', ') + '.' + tip : 'Tick what you like, then copy your picks into the chat. Picking nothing is fine too.'); }
+  document.getElementById('copy').onclick = function () { if (!Object.keys(picks).length) return say('Tick something first.'); var t = text(); Promise.resolve(navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { say('Copied. Paste it into the chat.'); }, function () { say(t); }); };
+  document.getElementById('clear').onclick = function () { picks = {}; [].forEach.call(m.querySelectorAll('label input'), function (i) { i.checked = false; }); say(); };
+  q.oninput = show; m.addEventListener('click', function (e) { var a = e.target.closest('.st a'); if (a) e.preventDefault(); }); show(); say(); window.__cells = cells;
+  var hot = window.claude && window.claude.hot; if (hot && hot.snapshot) { hot.snapshot(function () { return { p: Object.keys(picks), q: q.value }; }); hot.ready(function (d) { (d.p || []).forEach(function (n) { var i = document.getElementById('p-' + n); if (i && !i.checked) i.click(); }); if (d.q) { q.value = d.q; show(); } }); }
+})();
+</script>
+</body>
+</html>

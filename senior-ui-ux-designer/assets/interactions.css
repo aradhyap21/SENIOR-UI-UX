@@ -1,0 +1,132 @@
+/* interactions.css: the micro-interactions and finishing details.
+ * Copy only the blocks a page uses. Colours and timing come from variables,
+ * so the page's own palette carries through:
+ *   --ink text, --paper background, --accent the one accent, --line hairline */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --fast: 160ms; --mid: 320ms; }
+
+[hidden] { display: none !important; }
+
+/* Shared: pressed state and focus on everything that can be pressed */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 48px;
+  padding: 0 1.4em; border: 0; border-radius: var(--radius, 0); background: var(--ink); color: var(--paper);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; position: relative; overflow: hidden;
+  touch-action: manipulation; }
+:where(a, button, input, select, textarea, summary, label, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* BUTTON SQUEEZE */
+.squeeze { transition: scale var(--fast) var(--ease); }
+.squeeze:active { scale: .965; }
+
+/* 1 ARROW RELAY: the arrow leaves on one side as its twin arrives on the other.
+ * <a class="btn relay">Book a table <span class="relay-box"><svg/><svg/></span></a> */
+.relay-box { display: inline-grid; overflow: hidden; width: 1.1em; height: 1.1em; }
+.relay-box svg { grid-area: 1 / 1; width: 100%; height: 100%; transition: translate var(--mid) var(--ease); }
+.relay-box svg:first-child { translate: -110% 0; }
+:is(.relay:hover, .relay:focus-visible) .relay-box svg:first-child { translate: 0 0; transition-delay: 60ms; }
+:is(.relay:hover, .relay:focus-visible) .relay-box svg:last-child { translate: 110% 0; }
+
+/* 2 LETTER ROLL: add data-roll to the element; interactions.js splits it */
+[data-roll] .roll { display: inline-flex; overflow: hidden; line-height: 1.2; height: 1.2em; }
+[data-roll] .roll i { font-style: normal; white-space: pre; position: relative; transition: translate var(--mid) var(--ease); transition-delay: calc(var(--n) * 18ms); }
+[data-roll] .roll i::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+:is([data-roll]:hover, [data-roll]:focus-visible) .roll i { translate: 0 -100%; }
+
+/* 3 SQUARE FILL: a small square grows until it fills the button */
+.fill { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); padding-left: 2.6em; isolation: isolate; transition: color var(--mid) var(--ease); }
+.fill::before { content: ""; position: absolute; z-index: -1; left: 1.2em; top: calc(50% - .3em); width: .6em; height: .6em; background: var(--fill, var(--ink)); transition: scale 420ms var(--ease); }
+.fill:is(:hover, :focus-visible) { color: var(--fill-ink, var(--paper)); }
+.fill:is(:hover, :focus-visible)::before { scale: 80; }
+
+/* 4 TRACING LINE: a line draws itself round the box */
+.trace { position: relative; }
+.trace > svg.trace-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.trace-line rect { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease); }
+.trace:is(:hover, :focus-visible, :focus-within) .trace-line rect { stroke-dashoffset: 0; }
+
+/* 5 LIFT AND TILT: interactions.js sets --rx and --ry from the pointer */
+.tilt { transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--up, 0)); will-change: transform; }
+.tilt.is-over { --up: -8px; box-shadow: 0 22px 40px -22px rgb(0 0 0 / .45); }
+
+/* 6 BRACKETS */
+.brackets { position: relative; text-decoration: none; }
+.brackets::before, .brackets::after { position: absolute; top: 50%; line-height: 1; margin-top: -.55em; opacity: 0; transition: translate var(--mid) var(--ease), opacity var(--fast); }
+.brackets::before { content: "["; right: calc(100% + .25em); translate: .5em 0; }
+.brackets::after { content: "]"; left: calc(100% + .25em); translate: -.5em 0; }
+.brackets:is(:hover, :focus-visible, [aria-current])::before, .brackets:is(:hover, :focus-visible, [aria-current])::after { opacity: 1; translate: 0 0; }
+
+/* 7 SEND TO SENT: Interact.send(button, promise) moves data-state along */
+.send { min-width: 9.5em; }
+.send .send-tick { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-dasharray: 24; stroke-dashoffset: 24; display: none; }
+.send[data-state=sending] { cursor: progress; }
+.send[data-state=sending]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 30%; background: currentColor; animation: run 900ms linear infinite; }
+.send[data-state=sent] .send-tick { display: block; animation: draw 360ms 80ms var(--ease) forwards; }
+@keyframes run { from { translate: -100% 0; } to { translate: 340% 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* 8 SELECTION HOP: the marker hops to the chosen option (sizes, times, days) */
+.hop { position: relative; display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.hop label { position: relative; z-index: 1; display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0 .9em; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: color var(--fast); }
+.hop input { position: absolute; opacity: 0; pointer-events: none; }
+.hop label:has(:checked) { color: var(--paper); }
+.hop label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hop .hop-mark { position: absolute; z-index: 0; left: 0; top: 0; background: var(--ink); }
+
+/* 9 PLUS TO CROSS: on a <details> summary or an add button */
+.plus { position: relative; width: 18px; height: 18px; flex: none; transition: rotate var(--mid) var(--ease); }
+.plus::before, .plus::after { content: ""; position: absolute; background: currentColor; }
+.plus::before { inset: 8px 0; } .plus::after { inset: 0 8px; }
+:is(details[open] > summary, [aria-expanded=true], [aria-pressed=true]) .plus { rotate: 45deg; }
+summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker { display: none; }
+
+/* 10 PEN UNDERLINE: interactions.js adds the drawn stroke */
+.pen { position: relative; display: inline-block; text-decoration: none; }
+.pen svg { position: absolute; left: -2%; bottom: -.24em; width: 104%; height: .4em; overflow: visible; pointer-events: none; }
+.pen path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 520ms var(--ease); }
+.pen:is(:hover, :focus-visible, .is-drawn) path, a:is(:hover, :focus-visible) .pen path { stroke-dashoffset: 0; }
+
+/* 11 CURSOR RING: mouse only; the normal cursor stays */
+.ring { position: fixed; z-index: 999; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 200ms, scale 260ms var(--ease); }
+.ring.is-on { opacity: 1; } .ring.is-hot { scale: 1.9; }
+@media (hover: none) { .ring { display: none; } }
+
+/* LOADING SHIMMER: a flat band crosses the placeholder; no gradient needed */
+.shimmer { position: relative; overflow: hidden; background: var(--hold, #e4e4e1); color: transparent; }
+.shimmer > * { visibility: hidden; }
+.shimmer::after { content: ""; position: absolute; inset: -10% auto -10% 0; width: 28%; background: #fff; opacity: .45; transform: translateX(-160%) skewX(-18deg); animation: shimmer 1300ms cubic-bezier(.4, 0, .4, 1) infinite; }
+@keyframes shimmer { to { transform: translateX(480%) skewX(-18deg); } }
+
+/* STICKY BOOK BAR: appears once the main button has left the screen */
+.bookbar { position: fixed; z-index: 50; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); translate: 0 110%; visibility: hidden; transition: translate var(--mid) var(--ease), visibility 0s var(--mid); }
+.bookbar.is-up { translate: 0 0; visibility: visible; transition-delay: 0s; }
+
+/* INSTANT FORM TICK */
+.field { display: grid; gap: 6px; }
+.field .field-box { position: relative; }
+.field input, .field textarea, .field select { width: 100%; min-height: 48px; padding: 10px 44px 10px 14px; border: 1px solid var(--line); border-radius: var(--radius, 0); background: transparent; color: inherit; font: inherit; font-size: max(16px, 1em); }
+.field .field-tick { position: absolute; right: 14px; top: 15px; width: 18px; height: 18px; fill: none; stroke: var(--good, #1c7c43); stroke-width: 2.6; stroke-dasharray: 24; stroke-dashoffset: 24; pointer-events: none; }
+.field.is-good .field-tick { animation: draw 320ms var(--ease) forwards; }
+.field .field-error { min-height: 1.4em; font-size: .875em; color: var(--bad, #b3261e); }
+.field.is-bad :is(input, textarea, select) { border-color: var(--bad, #b3261e); }
+
+/* SLIDING TABS */
+.tabs { position: relative; display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs button { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected=true] { font-weight: 650; }
+.tabs .tab-line { position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: var(--ink); transform-origin: 0 0; transition: transform var(--mid) var(--ease); }
+
+/* SCROLL REVEAL: a mask opens over content. Nothing fades and nothing is hidden
+ * from people without scripts, because .js-reveal is added by the script. */
+.js-reveal [data-reveal] { clip-path: inset(0 0 100% 0); translate: 0 24px; transition: clip-path 800ms var(--ease), translate 800ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js-reveal [data-reveal=side] { clip-path: inset(0 100% 0 0); translate: 0 0; }
+.js-reveal [data-reveal].is-in { clip-path: inset(-20%); translate: 0 0; }
+@media print { .js-reveal [data-reveal] { clip-path: none; translate: none; } }
+
+.basket-count { display: inline-block; font-variant-numeric: tabular-nums; }
+.basket-count.is-bump { animation: bump 320ms var(--ease); }
+@keyframes bump { 40% { scale: 1.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .js-reveal [data-reveal] { clip-path: none; translate: none; }
+  .ring { display: none; }
+}
